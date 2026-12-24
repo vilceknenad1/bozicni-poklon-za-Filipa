@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3d8fe6">
 <title>Deutsch-Abenteuer</title>
-<meta name="claude:search" content="Igrica za vežbanje nemačkog jezika za učenike šestog razreda, sa svetovima po temama: pozdravi, porodica, škola, hrana, životinje, hobiji, vreme, odeća i Božić. Igrač bira svet na zimskoj mapi i rešava mini-igre: prevod reči, der/die/das, slušanje izgovora, slaganje slova i rečenica, uz bodove, zvezdice i nivoe. Šareni dečji izgled sa lisicom maskotom, nalik na Duolingo.">
+<meta name="claude:search" content="Igrica za vežbanje nemačkog jezika za učenike šestog razreda, sa svetovima po temama: pozdravi, porodica, škola, hrana, životinje, hobiji, vreme, odeća i Božić, plus teži profi-svetovi s gramatikom. Igrač bira svet na zimskoj mapi i rešava mini-igre: prevod reči, der/die/das, slušanje izgovora, slaganje slova i rečenica, uz bodove, zvezdice i nivoe. Šareni dečji izgled sa lisicom maskotom, nalik na Duolingo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%8A%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Deutsch-Abenteuer za Filipa">
 <meta property="og:description" content="Božićni poklon od Ivane i Nenada: igrica za učenje nemačkog.">
@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 <style>
 #snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(3px 3px at 20px 30px,#fff9,transparent),radial-gradient(2px 2px at 90px 120px,#fffa,transparent),radial-gradient(3px 3px at 160px 60px,#fff8,transparent),radial-gradient(2px 2px at 60px 180px,#fff9,transparent);background-size:200px 200px;animation:fall 14s linear infinite;opacity:.8}
 @keyframes fall{to{background-position:40px 400px,30px 400px,50px 400px,20px 400px}}
-#top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:10px 14px;color:#fff}
+#top{position:sticky;top:0;z-index:5;background:var(--sky);display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:10px 14px;color:#fff}
 #top .who{display:flex;align-items:center;gap:8px;font-weight:800;flex:1}
 #top .who svg{width:42px;height:42px;flex:none}
 .lvl{font-size:13px;opacity:.9;font-weight:600}
@@ -80,6 +80,9 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .node b{font-family:"Baloo 2";font-size:20px;margin-top:6px;text-shadow:0 2px 0 #0003}
 .node span{font-size:13px;font-weight:700;opacity:.92}
 .stars{display:flex;gap:2px;margin-top:2px}.stars svg{width:20px;height:20px}
+.node.pro .ball{border-color:var(--sun);box-shadow:0 7px 0 #0003,0 0 0 5px #ffc53155}
+.prohead{color:#fff;text-align:center;margin:10px 0 0}.prohead h2{font-size:28px}.prohead p{margin:2px 0 0;font-weight:700;font-size:15px;opacity:.92}
+.gap{font-family:"Baloo 2";font-size:clamp(24px,7vw,30px);font-weight:800;line-height:1.25;margin:10px 0 2px}.gap u{text-decoration:none;display:inline-block;min-width:3.2em;border-bottom:4px solid var(--sun);color:var(--mute)}
 .hills{display:block;width:calc(100% + 28px);margin:0 -14px}
 @media(max-width:430px){.node{--k:.55}.node .ball{width:76px;height:76px;font-size:34px}.intro h1{font-size:38px}.special h2{font-size:22px}.special .ic{font-size:36px}.hello svg{width:62px}.bubble{font-size:15px}#top{gap:6px;padding:8px 10px}.pill{padding:5px 9px;font-size:14px}.xpbar{width:80px}#top .who svg{width:36px;height:36px}}
 </style>
@@ -187,7 +190,27 @@ w:'|drei|tri|3;|sieben|sedam|7;|elf|jedanaest|11;|zwölf|dvanaest|12;|zwanzig|dv
 s:[['Heute ist Freitag.','Danas je petak.'],['Wie spät ist es?','Koliko je sati?'],['Es ist drei Uhr.','Tri sata je.'],['Am Sonntag schlafe ich lange.','Nedeljom dugo spavam.']]},
 {id:'kleidung',de:'Kleidung & Farben',sr:'Odeća i boje',c:'#9b59d0',ic:'👕',
 w:'die|Hose|pantalone|👖;das|T-Shirt|majica|👕;die|Jacke|jakna|🧥;der|Schuh|cipela|👟;die|Mütze|kapa|🧢;das|Kleid|haljina|👗;der|Schal|šal|🧣;|rot|crveno|🔴;|blau|plavo|🔵;|grün|zeleno|🟢;|gelb|žuto|🟡;|schwarz|crno|⚫;|weiß|belo|⚪',
-s:[['Die Jacke ist blau.','Jakna je plava.'],['Ich trage eine Mütze.','Nosim kapu.'],['Mein T-Shirt ist rot.','Moja majica je crvena.'],['Wie viel kostet die Hose?','Koliko koštaju pantalone?']]}
+s:[['Die Jacke ist blau.','Jakna je plava.'],['Ich trage eine Mütze.','Nosim kapu.'],['Mein T-Shirt ist rot.','Moja majica je crvena.'],['Wie viel kostet die Hose?','Koliko koštaju pantalone?']]},
+{id:'haus',adv:1,de:'Haus',sr:'Kuća i stan',c:'#c0703a',ic:'🏠',
+w:'das|Haus|kuća|🏠;die|Küche|kuhinja|🍳;das|Bad|kupatilo|🛁;das|Zimmer|soba|🚪;das|Bett|krevet|🛏️;der|Tisch|sto|🍽️;der|Stuhl|stolica|🪑;das|Fenster|prozor|🪟;die|Tür|vrata|🚪;der|Garten|bašta|🌳;das|Sofa|sofa|🛋️;die|Lampe|lampa|💡',
+s:[['Mein Zimmer ist klein.','Moja soba je mala.'],['Wir wohnen in einem Haus.','Živimo u kući.'],['Das Bett ist bequem.','Krevet je udoban.'],['Wo ist die Lampe?','Gde je lampa?']],
+g:[['Wir ___ in einem Haus.','wohnen','wohnt|wohne|wohnst','Živimo u kući.'],['Mein Zimmer ___ groß.','ist','bin|sind|bist','Moja soba je velika.'],['Das ist ___ Küche.','die','der|das|den','Ovo je kuhinja.'],['Ich ___ ein Bett und einen Tisch.','habe','hat|hast|haben','Imam krevet i sto.']]},
+{id:'stadt',adv:1,de:'Stadt',sr:'Grad',c:'#5a6fd6',ic:'🏙️',
+w:'die|Stadt|grad|🏙️;der|Bahnhof|železnička stanica|🚉;der|Supermarkt|supermarket|🛒;das|Kino|bioskop|🎬;die|Apotheke|apoteka|💊;das|Krankenhaus|bolnica|🏥;die|Bank|banka|🏦;der|Park|park|🌳;die|Straße|ulica|🛣️;der|Bus|autobus|🚌;das|Auto|automobil|🚗;die|Post|pošta|📮',
+s:[['Wo ist der Bahnhof?','Gde je železnička stanica?'],['Ich fahre mit dem Bus.','Vozim se autobusom.'],['Gehen wir heute ins Kino?','Hoćemo li danas u bioskop?'],['Der Park ist sehr schön.','Park je veoma lep.']],
+g:[['Ich ___ mit dem Bus.','fahre','fährt|fahren|fährst','Vozim se autobusom.'],['___ ist die Apotheke?','Wo','Wer|Was|Wie','Gde je apoteka?'],['Wir gehen heute ins ___.','Kino','Bank|Straße|Bus','Danas idemo u bioskop.'],['Mein Vater ___ ein Auto.','hat','habe|haben|hast','Moj otac ima automobil.']]},
+{id:'wetter',adv:1,de:'Wetter',sr:'Vreme i godišnja doba',c:'#2b9fd8',ic:'🌦️',
+w:'der|Frühling|proleće|🌷;der|Sommer|leto|☀️;der|Herbst|jesen|🍂;der|Winter|zima|❄️;die|Sonne|sunce|🌞;der|Regen|kiša|🌧️;der|Wind|vetar|💨;die|Wolke|oblak|☁️;|warm|toplo|🌡️;|kalt|hladno|🥶;|heiß|vruće|🔥;das|Gewitter|oluja s grmljavinom|⛈️',
+s:[['Heute ist es sehr kalt.','Danas je veoma hladno.'],['Im Sommer ist es heiß.','Leti je vruće.'],['Wie ist das Wetter heute?','Kakvo je vreme danas?'],['Im Herbst fallen die Blätter.','U jesen opada lišće.']],
+g:[['Heute ___ es.','regnet','regne|regnen|regnest','Danas pada kiša.'],['Im Winter ist es ___.','kalt','heiß|warm|grün','Zimi je hladno.'],['Wie ___ das Wetter?','ist','sind|bin|bist','Kakvo je vreme?'],['Im ___ fallen die Blätter.','Herbst','Sommer|Frühling|Winter','U jesen opada lišće.']]},
+{id:'verben',adv:1,de:'Verben',sr:'Glagoli: sein, haben, spielen',c:'#d4508f',ic:'💬',
+w:'|ich bin|ja sam|🙋;|du bist|ti si|👉;|er ist|on je|👦;|wir sind|mi smo|👫;|ich habe|ja imam|🤲;|du hast|ti imaš|🫵;|sie hat|ona ima|👧;|wir haben|mi imamo|🙌;|ich spiele|ja igram|🎮;|du spielst|ti igraš|⚽;|er spielt|on igra|🏀;|ihr spielt|vi igrate|🎲',
+s:[['Du bist mein bester Freund.','Ti si moj najbolji drug.'],['Wir haben heute keine Schule.','Danas nemamo školu.'],['Er spielt sehr gut Fußball.','On veoma dobro igra fudbal.'],['Hast du am Samstag Zeit?','Imaš li vremena u subotu?']],
+g:[['Du ___ sehr nett.','bist','bin|ist|sind','Ti si veoma fin.'],['Sie ___ eine Katze.','hat','habe|hast|haben','Ona ima mačku.'],['Wir ___ Fußball.','spielen','spielt|spiele|spielst','Mi igramo fudbal.'],['Ich ___ zwölf Jahre alt.','bin','bist|ist|sind','Imam dvanaest godina.'],['Ihr ___ Hunger.','habt','haben|hat|habe','Vi ste gladni.'],['Er ___ gern Musik.','hört','höre|hören|hörst','On rado sluša muziku.']]},
+{id:'fragen',adv:1,de:'Fragen',sr:'Upitne reči',c:'#e07b2a',ic:'❓',
+w:'|Wer?|ko?|👤;|Was?|šta?|📦;|Wo?|gde?|📍;|Wann?|kada?|⏰;|Wie?|kako?|🤔;|Woher?|odakle?|🧭;|Wohin?|kuda?|➡️;|Warum?|zašto?|💭;|Wie viel?|koliko?|🔢;|Wie alt?|koliko godina?|🎂',
+s:[['Wann hast du Geburtstag?','Kada ti je rođendan?'],['Warum bist du müde?','Zašto si umoran?'],['Wohin fährst du im Sommer?','Kuda putuješ leti?'],['Wer ist das?','Ko je to?']],
+g:[['___ wohnst du? In Belgrad.','Wo','Wer|Wann|Was','Gde živiš? U Beogradu.'],['___ heißt du?','Wie','Wo|Wer|Was','Kako se zoveš?'],['___ kommst du? Aus Serbien.','Woher','Wohin|Wo|Wann','Odakle si? Iz Srbije.'],['___ hast du Geburtstag? Im Mai.','Wann','Wo|Warum|Wer','Kada ti je rođendan? U maju.'],['___ kostet das?','Wie viel','Was|Wer|Wo','Koliko to košta?']]}
 ];
 const W=RAW.map(x=>({...x,w:x.w.split(';').map(r=>{const[art,de,sr,p]=r.split('|');return{art,de,sr,p}})}));
 const ALL=W.flatMap(x=>x.w);
@@ -209,7 +232,7 @@ let S={name:'Filip',xp:0,stars:{},opened:false,sound:true,streak:0,last:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const day=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-const TITLES=['Anfänger','Lehrling','Entdecker','Profi','Meister','Deutsch-Held'];
+const TITLES=['Anfänger','Lehrling','Entdecker','Kenner','Profi','Experte','Meister','Champion','Deutsch-Held'];
 const lvl=()=>Math.floor(S.xp/150);
 
 /* ---------- zvuk i govor ---------- */
@@ -263,7 +286,7 @@ function map(){
   app.innerHTML=`<div class="hello">${FOX}<div class="bubble">Hallo${S.name?', '+esc(S.name):''}! Ja sam lisac Fric. ${pick(TIPS)}</div></div>
   <button class="special" data-a="world" data-i="0"><span class="ic">${x.ic}</span><span><h2>${x.de}</h2><small>${x.sr}, otključan odmah kao poklon</small><span class="stars">${[1,2,3].map(n=>STAR(n<=xs)).join('')}</span></span></button>
   <div class="path">${W.slice(1).map((w,k)=>{const i=k+1,u=unlocked(i),s=S.stars[w.id]||0;
-    return `<button class="node${u?'':' lock'}" data-a="world" data-i="${i}" style="transform:translateX(calc(${off[k%off.length]}px * var(--k)))" aria-label="${w.sr}${u?'':' (zaključano)'}">
+    return (w.adv&&!W[i-1].adv?`<div class="prohead"><h2>Profi-svetovi</h2><p>Teži nivoi: gramatika i dopunjavanje rečenica</p></div>`:'')+`<button class="node${u?'':' lock'}${w.adv?' pro':''}" data-a="world" data-i="${i}" style="transform:translateX(calc(${off[k%off.length]}px * var(--k)))" aria-label="${w.sr}${u?'':' (zaključano)'}">
       <span class="ball" style="background:${w.c}">${u?w.ic:'🔒'}</span><b>${w.de}</b><span>${w.sr}</span><span class="stars">${[1,2,3].map(n=>STAR(n<=s)).join('')}</span></button>`}).join('')}
   </div>${HILLS}<p class="from" style="color:#1b2445;background:#fff;margin:0 -14px calc(-130px - env(safe-area-inset-bottom));padding:4px 14px calc(40px + env(safe-area-inset-bottom))">Srećan Božić, ${esc(S.name||'Filip')}! Tvoji Ivana i Nenad</p>`;
 }
@@ -282,6 +305,7 @@ function words(i){
   <ul class="wl">${w.w.map(x=>`<li><span class="p">${x.p}</span><span><b>${artH(x)}</b><small>${esc(x.sr)}</small></span>${TTS?`<button class="spk" data-a="say" data-t="${esc(full(x))}" aria-label="Izgovori">${SPK}</button>`:''}</li>`).join('')}</ul>
   <h3 style="margin-top:18px;font-size:22px">Rečenice</h3>
   <ul class="wl">${w.s.map(x=>`<li><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span>${TTS?`<button class="spk" data-a="say" data-t="${esc(x[0])}" aria-label="Izgovori">${SPK}</button>`:''}</li>`).join('')}</ul>
+  ${w.g?`<h3 style="margin-top:18px;font-size:22px">Gramatika</h3><ul class="wl">${w.g.map(x=>`<li><span><b>${esc(x[0].replace('___',x[1]))}</b><small>${esc(x[3])}</small></span></li>`).join('')}</ul>`:''}
   <div class="row"><button class="btn" data-a="play" data-i="${i}">Igraj sad</button><button class="btn ghost" data-a="close">Zatvori</button></div>`);
 }
 function popup(h){closeP();const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="card" role="dialog">${h}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeP()});document.body.appendChild(d)}
@@ -290,13 +314,14 @@ function closeP(){document.querySelectorAll('.sheet').forEach(x=>x.remove())}
 /* ---------- pravljenje runde ---------- */
 function build(i){
   const w=W[i],ws=shuffle(w.w.slice()),nouns=ws.filter(x=>x.art),spl=ws.filter(x=>/^[A-Za-zÄÖÜäöüß]{2,10}$/.test(x.de));
-  let t=['de2sr','de2sr','de2sr','sr2de','sr2de','order'];
+  let t=w.g?['de2sr','sr2de','order','gap','gap','gap']:['de2sr','de2sr','de2sr','sr2de','sr2de','order'];
   t.push(...(nouns.length>=3?['art','art']:['sr2de','de2sr']));
   t.push(TTS?'listen':'de2sr',spl.length?'spell':'sr2de');
   t=shuffle(t);
-  const ix={all:0,art:0,spl:0},ss=shuffle(w.s.slice());let si=0;
+  const ix={all:0,art:0,spl:0},ss=shuffle(w.s.slice()),gs=shuffle((w.g||[]).slice());let si=0,gi=0;
   return t.map(tp=>{
     if(tp==='order')return{t:tp,s:ss[si++%ss.length]};
+    if(tp==='gap')return{t:tp,g:gs[gi++%gs.length]};
     if(tp==='art')return{t:tp,w:nouns[ix.art++%nouns.length]};
     if(tp==='spell')return{t:tp,w:spl[ix.spl++%spl.length]};
     return{t:tp,w:ws[ix.all++%ws.length]};
@@ -324,6 +349,8 @@ function q(){
   else if(Q.t==='art'){p.ans=w.art;p.o=['der','die','das'];
     h+=`<div class="k">der, die ili das?</div><div class="pic">${w.p}</div><div class="word">${esc(w.de)}</div><div class="k" style="margin-top:4px">${esc(w.sr)}</div>
     <div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">${p.o.map((x,k)=>`<button class="opt art a-${x}" data-a="opt" data-k="${k}">${x}</button>`).join('')}</div>`}
+  else if(Q.t==='gap'){const g=Q.g;p.ans=g[1];p.o=shuffle([g[1],...g[2].split('|')]);
+    h+=`<div class="k">Dopuni rečenicu</div><div class="gap">${esc(g[0]).replace('___','<u>?</u>')}</div><div class="k">${esc(g[3])}</div>${optH(p.o,false)}`}
   else if(Q.t==='spell'){p.ans=w.de;p.parts=shuffle([...w.de]);
     h+=`<div class="k">Složi reč od slova</div><div class="pic">${w.p}</div><div class="word">${esc(w.sr)}</div>
     <div class="slots" id="sl"></div><div class="tiles">${p.parts.map((c,k)=>`<button class="tile" data-a="tile" data-k="${k}">${esc(c)}</button>`).join('')}</div><button class="undo" data-a="undo">Obriši poslednje</button>`}
@@ -347,15 +374,15 @@ function slots(){
 const PRAISE=['Super!','Toll!','Prima!','Klasse!','Sehr gut!','Spitze!','Genau!'];
 function answer(ok,btn){
   const p=P;if(p.lock)return;p.lock=true;
-  const Q=p.Q,right=Q.t==='art'?full(Q.w):Q.t==='order'?Q.s[0]:Q.t==='spell'?full(Q.w):p.ans;
+  const Q=p.Q,right=Q.t==='gap'?Q.g[0].replace('___',Q.g[1]):Q.t==='art'?full(Q.w):Q.t==='order'?Q.s[0]:Q.t==='spell'?full(Q.w):p.ans;
   if(ok){p.combo++;const g=10+Math.min(p.combo-1,5)*2;p.gain+=g;tone([660,880])}
-  else{p.bad++;p.combo=0;tone([220,170],.16,'triangle');p.miss.push(Q.w?Q.w:{de:Q.s[0],sr:Q.s[1],art:'',p:''})}
+  else{p.bad++;p.combo=0;tone([220,170],.16,'triangle');p.miss.push(Q.w?Q.w:Q.g?{de:right,sr:Q.g[3],art:'',p:''}:{de:Q.s[0],sr:Q.s[1],art:'',p:''})}
   if(btn){document.querySelectorAll('.opt').forEach((b,k)=>{if(p.o[k]===p.ans)b.classList.add('good')});if(!ok)btn.classList.add('bad')}
   if(!ok&&(Q.t==='spell'||Q.t==='order'))$('#sl').style.outline='3px solid var(--red)';
   say(right);
   const last=p.n===p.qs.length-1,d=document.createElement('div');
   d.className='fb '+(ok?'good':'bad');
-  d.innerHTML=`<div><p>${ok?pick(PRAISE)+' <small>Tačno! +'+(10+Math.min(p.combo-1,5)*2)+' bodova</small>':'Ups! Tačno je: <small style="font-size:18px;color:var(--ink)">'+esc(right)+(Q.w?' = '+esc(Q.w.sr):Q.s?' = '+esc(Q.s[1]):'')+'</small>'}</p><button class="btn" data-a="next">${last?'Kraj':'Dalje'}</button></div>`;
+  d.innerHTML=`<div><p>${ok?pick(PRAISE)+' <small>Tačno! +'+(10+Math.min(p.combo-1,5)*2)+' bodova</small>':'Ups! Tačno je: <small style="font-size:18px;color:var(--ink)">'+esc(right)+(Q.w?' = '+esc(Q.w.sr):Q.s?' = '+esc(Q.s[1]):Q.g?' = '+esc(Q.g[3]):'')+'</small>'}</p><button class="btn" data-a="next">${last?'Kraj':'Dalje'}</button></div>`;
   document.body.appendChild(d);d.querySelector('button').focus({preventScroll:true});
 }
 function next(){document.querySelectorAll('.fb').forEach(x=>x.remove());P.n++;if(P.n>=P.qs.length)done();else q()}
