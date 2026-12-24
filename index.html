@@ -320,7 +320,7 @@ function map(){
   <div class="path">${W.slice(1).map((w,k)=>{const i=k+1,u=unlocked(i),s=S.stars[w.id]||0;
     return (w.adv&&!W[i-1].adv?`<div class="prohead"><h2>Profi-svetovi</h2><p>Teži nivoi: gramatika i dopunjavanje rečenica</p></div>`:'')+(w.gr&&!W[i-1].gr?`<div class="prohead"><h2>Gramatika za 6. razred</h2><p>Sve otvoreno odmah: vežbaj ono što radiš u školi</p></div>`:'')+`<button class="node${u?'':' lock'}${w.adv?' pro':''}${w.gr?' gr':''}" data-a="world" data-i="${i}" style="transform:translateX(calc(${off[k%off.length]}px * var(--k)))" aria-label="${w.sr}${u?'':' (zaključano)'}">
       <span class="ball" style="background:${w.c}">${u?w.ic:'🔒'}</span><b>${w.de}</b><span>${w.sr}</span><span class="stars">${[1,2,3].map(n=>STAR(n<=s)).join('')}</span></button>`}).join('')}
-  </div>${HILLS}<p class="from" style="color:#1b2445;background:#fff;margin:0 -14px calc(-130px - env(safe-area-inset-bottom));padding:4px 14px calc(40px + env(safe-area-inset-bottom))">Srećan Božić, ${esc(S.name||'Filip')}! Tvoji Ivana i Nenad</p>`;
+  </div>${HILLS}<p class="from" style="color:#1b2445;background:#fff;margin:0 -14px calc(-130px - env(safe-area-inset-bottom));padding:4px 14px calc(40px + env(safe-area-inset-bottom))">Srećan Božić, Filipe! Tvoji Ivana i Nenad</p>`;
 }
 
 function sheet(i){
