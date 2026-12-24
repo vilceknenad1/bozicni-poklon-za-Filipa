@@ -268,7 +268,8 @@ const lvl=()=>Math.floor(S.xp/150);
 
 /* ---------- zvuk i govor ---------- */
 const TTS='speechSynthesis' in window;let voice=null;
-const pv=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
+const best=re=>{try{const sc=x=>(/enhanced|premium|natural|neural|siri|google|online|wavenet/i.test(x.name)?10:0)+(/compact|espeak/i.test(x.name)?-10:0)+(x.default?1:0);return speechSynthesis.getVoices().filter(x=>re.test(x.lang)).sort((a,b)=>sc(b)-sc(a))[0]||null}catch(e){return null}};
+const pv=()=>{voice=best(/^de[-_]DE/i)||best(/^de/i)};
 if(TTS){pv();try{speechSynthesis.onvoiceschanged=pv}catch(e){}}
 const say=t=>{if(!TTS)return;try{if(!voice)pv();const go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voice)u.voice=voice;u.rate=.85;u.volume=1;window.__u=u;speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume()};if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,90)}else go()}catch(e){}};
 let unl=false;const unlock=()=>{if(unl||!TTS)return;unl=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}};
