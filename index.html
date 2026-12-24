@@ -216,7 +216,10 @@ const lvl=()=>Math.floor(S.xp/150);
 const TTS='speechSynthesis' in window;let voice=null;
 const pv=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
 if(TTS){pv();try{speechSynthesis.onvoiceschanged=pv}catch(e){}}
-const say=t=>{if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const say=t=>{if(!TTS)return;try{if(!voice)pv();const go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voice)u.voice=voice;u.rate=.85;u.volume=1;window.__u=u;speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume()};if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,90)}else go()}catch(e){}};
+let unl=false;const unlock=()=>{if(unl||!TTS)return;unl=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}};
+document.addEventListener('touchend',unlock,{capture:true});document.addEventListener('click',unlock,{capture:true});
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let ac;
 const tone=(fs,d=.12,type='sine')=>{if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*d);g.gain.exponentialRampToValueAtTime(.18,t+i*d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*d+d);o.connect(g).connect(ac.destination);o.start(t+i*d);o.stop(t+i*d+d+.03)})}catch(e){}};
 
@@ -242,7 +245,7 @@ let P=null;
 function intro(){
   app.innerHTML=`<div class="intro">
   <h1>Frohe Weihnachten, ${esc(S.name||'Filip')}!</h1>
-  <div class="tag"><small>Za:</small><b>${esc(S.name||'Filip')}</b><small style="margin-top:6px">Od:</small><b>Ivane i Nenada</b></div>
+  <div class="tag"><small>Za:</small><b>Filipa</b><small style="margin-top:6px">Od:</small><b>Ivane i Nenada</b></div>
   <p>Ovo je tvoja lična igrica za nemački. Igraš, skupljaš zvezdice i usput učiš, a da to i ne primetiš. Srećan Božić!</p>
   ${GIFT}
   <button class="btn" id="og">Otvori poklon</button></div>`;
@@ -317,7 +320,7 @@ function q(){
   else if(Q.t==='sr2de'){p.ans=full(w);p.o=opts(w,full,W0.w);
     h+=`<div class="k">Kako se kaže na nemačkom?</div><div class="pic">${w.p}</div><div class="word">${esc(w.sr)}</div>${optH(p.o,p.o.some(x=>x.length>16))}`}
   else if(Q.t==='listen'){p.ans=full(w);p.o=opts(w,full,W0.w);
-    h+=`<div class="k">Slušaj i izaberi reč</div><button class="big" data-a="say" data-t="${esc(full(w))}" aria-label="Pusti ponovo">${SPK}</button>${optH(p.o,p.o.some(x=>x.length>16))}`}
+    h+=`<div class="k">Slušaj i izaberi reč</div><button class="big" data-a="say" data-t="${esc(full(w))}" aria-label="Pusti ponovo">${SPK}</button><div class="k" style="font-size:13px;margin-top:4px">Ne čuješ ništa? Pojačaj zvuk${IOS?' i isključi nečujni (silent) režim na iPhoneu':''}.</div>${optH(p.o,p.o.some(x=>x.length>16))}`}
   else if(Q.t==='art'){p.ans=w.art;p.o=['der','die','das'];
     h+=`<div class="k">der, die ili das?</div><div class="pic">${w.p}</div><div class="word">${esc(w.de)}</div><div class="k" style="margin-top:4px">${esc(w.sr)}</div>
     <div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">${p.o.map((x,k)=>`<button class="opt art a-${x}" data-a="opt" data-k="${k}">${x}</button>`).join('')}</div>`}
